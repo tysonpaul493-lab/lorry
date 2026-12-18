@@ -1,0 +1,52 @@
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Node / Expo / React
+node_modules/
+.expo/
+.expo-shared/
+dist/
+dist_native/
+build/
+web-build/
+android/
+ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Laravel / PHP
+/04_backend_api/vendor/
+/04_backend_api/public/storage
+/04_backend_api/public/hot
+/04_backend_api/storage/*.key
+/04_backend_api/storage/app/public/*
+!/04_backend_api/storage/app/public/.gitignore
+/04_backend_api/storage/framework/cache/*
+/04_backend_api/storage/framework/sessions/*
+/04_backend_api/storage/framework/views/*
+/04_backend_api/storage/logs/*.log
+/04_backend_api/bootstrap/cache/*.php
+/04_backend_api/.phpunit.result.cache
+composer.phar
+
+# Database dumps & temp artifacts
+*.sql.gz
+*.sqlite
+*.sqlite-journal

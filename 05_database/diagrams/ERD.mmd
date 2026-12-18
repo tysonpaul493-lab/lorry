@@ -1,0 +1,57 @@
+erDiagram
+    users ||--o{ role_user : has
+    roles ||--o{ role_user : assigned_to
+    roles ||--o{ permission_role : grants
+    permissions ||--o{ permission_role : included_in
+
+    users ||--o| business_profiles : owns
+    users ||--o| customers : acts_as
+    users ||--o| transporters : acts_as
+    users ||--o| drivers : acts_as
+
+    transporters ||--o{ vehicles : owns
+    transporters ||--o{ drivers : employs
+    vehicle_types ||--o{ vehicles : categorizes
+    vehicles ||--o{ vehicle_documents : has
+    drivers ||--o{ driver_documents : has
+
+    customers ||--o{ loads : posts
+    vehicle_types ||--o{ loads : requires
+    loads ||--o{ load_stops : includes
+    loads ||--o{ load_items : carries
+    loads ||--o| auctions : opens
+
+    auctions ||--o{ bids : receives
+    transporters ||--o{ bids : submits
+    bids ||--o{ bid_revisions : tracks
+
+    loads ||--o| bookings : converts_to
+    customers ||--o{ bookings : books
+    transporters ||--o{ bookings : fulfills
+    bids ||--o| bookings : awarded_via
+
+    bookings ||--o{ trip_assignments : dispatches
+    vehicles ||--o{ trip_assignments : assigned_vehicle
+    drivers ||--o{ trip_assignments : assigned_driver
+    trip_assignments ||--o{ trip_status_history : logs
+    trip_assignments ||--o{ tracking_sessions : opens
+    trip_assignments ||--o{ gps_locations : streams
+
+    bookings ||--o{ payments : collects
+    payments ||--o{ payment_events : verifies
+    payments ||--o{ refunds : refunds
+    bookings ||--o| commissions : computes
+    transporters ||--o{ settlements : settles
+    settlements ||--o{ payouts : disburses
+    bookings ||--o{ invoices : bills
+
+    bookings ||--o{ shipment_documents : attaches
+    bookings ||--o| lorry_receipts : issues
+    bookings ||--o| ewaybill_records : registers
+    bookings ||--o| proof_of_deliveries : confirms
+
+    users ||--o{ notifications : receives
+    users ||--o{ support_tickets : raises
+    bookings ||--o{ disputes : triggers
+    bookings ||--o{ reviews : collects
+    users ||--o{ audit_logs : records

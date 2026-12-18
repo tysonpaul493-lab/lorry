@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "FR8Pulse Driver",
+    "slug": "fr8pulse-driver",
+    "version": "1.0.0",
+    "scheme": "fr8driver",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1E3B"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fr8pulse.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "FR8Pulse Driver requires foreground GPS location to share real-time shipment progress with shippers and dispatch.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "FR8Pulse Driver uses background location during active trips to keep ETA and route telemetry accurate.",
+        "UIBackgroundModes": ["location", "remote-notification"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B1E3B"
+      },
+      "package": "com.fr8pulse.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow FR8Pulse Driver to share live trip location during active deliveries.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

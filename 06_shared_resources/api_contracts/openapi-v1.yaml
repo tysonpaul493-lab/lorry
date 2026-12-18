@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: FR8Pulse Logistics Marketplace API
+  version: 1.0.0
+  description: >
+    Shared REST API v1 serving the Customer + Transporter Expo App,
+    Driver Expo App, and React Admin Dashboard.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Laravel Development Server
+security:
+  - bearerAuth: []
+paths:
+  /public/health:
+    get:
+      summary: Platform health and service readiness check
+      security: []
+      responses:
+        "200":
+          description: Healthy
+  /public/catalog/vehicle-types:
+    get:
+      summary: List FR8-standard container and open-body truck catalog
+      security: []
+      responses:
+        "200":
+          description: Vehicle types with dimensions, payload, and base rates
+  /public/routes/popular:
+    get:
+      summary: List popular freight corridors with median and min/max market rates
+      security: []
+      responses:
+        "200":
+          description: Popular freight lanes
+  /public/locations/search:
+    get:
+      summary: Autocomplete pickup and destination cities via OpenStreetMap / hub index
+      security: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching cities with coordinates
+  /public/freight-calculator:
+    post:
+      summary: Calculate instant freight rate, market band, GST, and OSRM route distance
+      security: []
+      responses:
+        "200":
+          description: Freight breakdown and past lane quotes
+  /public/cms:
+    get:
+      summary: Fetch FAQs, testimonials, service benefits, LR/E-Way/POD guides
+      security: []
+      responses:
+        "200":
+          description: Structured CMS payload
+  /auth/otp/request:
+    post:
+      summary: Request SMS OTP for customer, transporter, or driver login
+      security: []
+      responses:
+        "200":
+          description: OTP dispatched
+  /auth/otp/verify:
+    post:
+      summary: Verify OTP and issue Sanctum bearer token with role permissions
+      security: []
+      responses:
+        "200":
+          description: Authenticated user session
+  /auth/admin/login:
+    post:
+      summary: Admin email and password login
+      security: []
+      responses:
+        "200":
+          description: Admin bearer token
+  /auth/register-business:
+    post:
+      summary: Complete business profile and GSTIN onboarding for customer or transporter
+      responses:
+        "200":
+          description: Business profile saved
+  /customer/loads:
+    get:
+      summary: List authenticated customer loads
+      responses:
+        "200":
+          description: Paginated customer loads
+    post:
+      summary: Publish a new load (bidding, instant, scheduled, bulk, or part-load)
+      responses:
+        "201":
+          description: Load and optional auction created
+  /customer/bookings/instant:
+    post:
+      summary: Create an instant truck booking at computed market rate
+      responses:
+        "201":
+          description: Booking created
+  /customer/bids/{bid}/accept:
+    post:
+      summary: Accept winning transporter bid and confirm booking
+      responses:
+        "200":
+          description: Bid awarded and booking confirmed
+  /customer/payments/razorpay/order:
+    post:
+      summary: Create server-side Razorpay order for advance or balance payment
+      responses:
+        "201":
+          description: Razorpay order metadata
+  /customer/payments/razorpay/verify:
+    post:
+      summary: Verify Razorpay HMAC signature server-side and record ledger entries
+      responses:
+        "200":
+          description: Payment verified
+  /transporter/marketplace/loads:
+    get:
+      summary: Browse open loads with return-load and part-load filters
+      responses:
+        "200":
+          description: Marketplace loads
+  /transporter/auctions/{auction}/bids:
+    post:
+      summary: Submit competitive quotation for an active auction
+      responses:
+        "201":
+          description: Bid recorded
+  /transporter/bookings/{booking}/assign:
+    post:
+      summary: Assign verified truck and driver to confirmed booking
+      responses:
+        "200":
+          description: Trip assignment created and broadcast
+  /driver/assignments/{assignment}/gps:
+    post:
+      summary: Stream live hardware GPS telemetry from driver device
+      responses:
+        "201":
+          description: Coordinate persisted and broadcast via Reverb
+  /driver/assignments/{assignment}/status:
+    post:
+      summary: Advance trip milestone and auto-generate LR on loading confirmation
+      responses:
+        "200":
+          description: Milestone updated
+  /driver/assignments/{assignment}/pod:
+    post:
+      summary: Upload signed Proof of Delivery photo and receiver signature
+      responses:
+        "201":
+          description: POD recorded and shipment marked delivered
+  /webhooks/razorpay:
+    post:
+      summary: Handle Razorpay signed webhook events idempotently
+      security: []
+      responses:
+        "200":
+          description: Webhook processed
+  /admin/overview:
+    get:
+      summary: Aggregated operational, fleet, and financial analytics for Admin Control Tower
+      responses:
+        "200":
+          description: Dashboard telemetry
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
